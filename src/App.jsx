@@ -74,8 +74,8 @@ const App = () => {
                   <AutoScrollSlider />
                 </div>
                 <ProductCardsList addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
-                <BrandPage />
-                <About />
+                {/* <BrandPage /> */}
+               
                 <ProductGrid addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
                 <VideoGrid />
                 <TestimonialSlider />
@@ -102,15 +102,18 @@ const App = () => {
           <Route path="/CareersPage" element={<CareersPage />} />
           <Route path="/TrackOrder" element={<TrackOrder />} />
           
-          <Route path="/CartComponent" element={<CartComponent cart={cart} />} />
+          
+          <Route path="/CartComponent" element={<CartComponent cart={cart} setCart={setCart} />} />
+
+
           {/* <Route path="/cart" element={<Cart cart={cart} />} /> */}
           <Route path="/" element={<>
                 <div className="flex items-center justify-center ml-2 mr-4">
                   <AutoScrollSlider />
                 </div>
                 <ProductCardsList addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
-                <BrandPage />
-                <About />
+                {/* <BrandPage /> */}
+                
                 <ProductGrid addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
                 <VideoGrid />
                 <TestimonialSlider />

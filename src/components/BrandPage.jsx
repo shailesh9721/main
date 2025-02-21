@@ -1,11 +1,12 @@
 import React from "react";
+import logo from "../assets/herbal.jpg";
 
 const BrandPage = () => {
   return (
     <div className="text-center p-6">
       <h1 className="text-3xl font-bold">Shaakhi Herbals</h1>
       <img 
-        src="https://www.shaakhiherbals.in/logo.png" 
+        src={logo} 
         alt="Shaakhi Herbals Logo" 
         className="w-48 mx-auto my-4"
       />
