@@ -3,63 +3,75 @@ import { useParams } from "react-router-dom";
 import { AiOutlineMinus as Minus, AiOutlinePlus as Plus } from "react-icons/ai";
 
 const products = [
-  { id: 1, name: "Product 1", price: 100, brand: "Brand 1", discount: 14, originalPrice: 114, discountAmount: 14, image: "https://cdn.shopify.com/s/files/1/0722/2059/files/amino-pro.jpg?v=1738045297&width=256", description: "This is a high-quality product 1." },
-  { id: 2, name: "Product 2", price: 150, brand: "Brand 2", discount: 16, originalPrice: 114, discountAmount: 14, image: "https://cdn.shopify.com/s/files/1/0722/2059/files/biovita_1_AadyaVarma.jpg?v=1738233830&width=384", description: "This is an amazing product 2." },
-  { id: 3, name: "Product 3", price: 200, brand: "Brand 3", discount: 14, originalPrice: 114, discountAmount: 14, image: "https://cdn.shopify.com/s/files/1/0722/2059/files/…nic-viricide-file-5370.jpg?v=1737431785&width=256", description: "This product 3 is best for daily use." },
-  { id: 4, name: "Product 4", price: 250, brand: "Brand 4", discount: 14, originalPrice: 114, discountAmount: 14, image: "https://m.media-amazon.com/images/I/61Axhy9QtOL._AC_UL480_FMwebp_QL65_.jpg", description: "Product 4 comes with advanced features." },
+  { id: 1, name: "Vringra Sea Buckthorn Juice is a natural supplement from the berries of the sea buckthorn plant",
+    benfits:"Vringra Sea Buckthorn Juice is a natural supplement",
+   price: 100,
+   image: "https://www.shaakhiherbals.in/upload/Sea%20Backtron%20Juice%20500%20MLIMG-20240330-WA0031.jpg",
+   description: `About Vringra Sea Buckthorn Juice - Sea Buckthorn Liquid - Immunity Booster Juice
+Vringra Sea Buckthorn Juice is a natural supplement from the berries of the sea buckthorn plant,
+ a shrub originating in the Himalayas.
+  It is also immensely effective for the immune system.
+   Modern research has found that sea buckthorn extract is an important source of omega fatty acid.
+` },
+  { id: 2, name: "Product 2", price: 150, image: "https://www.shaakhiherbals.in/upload/JASMIN%20HAIR%20OILIMG-20240331-WA0022.jpg", description: "Amazing product." },
+  { id: 3, name: "Product 3", price: 200, image: "https://www.shaakhiherbals.in/upload/AMLA%20HAIR%20OILIMG-20240331-WA0003.jpg", description: "Best for daily use." },
 ];
 
-export default function ProductDetails() {
+export default function ProductDetails({ addToCart, handleLike }) {
   const { id } = useParams();
   const product = products.find((p) => p.id === parseInt(id));
 
-  const [cartCount, setCartCount] = useState(0);
+  // const [cart, setCart] = useState([]); // 🛒 Cart State
 
-  if (!product) {
-    return <div className="text-center text-red-600 font-bold text-xl mt-10">Product Not Found</div>;
-  }
+  // if (!product) {
+  //   return <div className="text-center text-red-600 font-bold text-xl mt-10">Product Not Found</div>;
+  // }
 
-  const increment = () => setCartCount(cartCount + 1);
-  const decrement = () => setCartCount(cartCount > 1 ? cartCount - 1 : 0);
-  const addItems = () => setCartCount(1);
+  // // 🛍️ "Add to Cart" Function
+  // const addToCart = (product) => {
+  //   setCart((prevCart) => [...prevCart, product]);
+  // };
+
+  // // 🗑️ "Remove from Cart" Function
+  // const removeFromCart = (id) => {
+  //   setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  // };
 
   return (
-    <div className="flex flex-col md:flex-row items-center justify-center min-h-screen bg-gray-100 p-4">
-      {/* Product Image */}
-      <div className="max-w-xs md:max-w-sm w-full bg-white shadow-lg rounded-2xl overflow-hidden transition-transform hover:scale-105">
-        <img src={product.image} alt={product.name} className="w-full h-60 object-contain p-4" />
+    <div className=" bg-gray-100 ">
+      <div className="ml-[7%] flex flex-col md:flex-row items-center  min-h-screen">
+      <div className="max-w-xs md:max-w-sm w-full h-120  bg-white shadow-lg rounded-2xl overflow-hidden transition-transform hover:scale-105">
+        <img src={product.image} alt={product.name} className="w-full h-full object-cover p-4" />
       </div>
 
-      {/* Product Details */}
-      <div className="p-6 max-w-md text-center md:text-left">
+      <div className="p-6 max-w-md text-center md:text-left ml-[10%]">
         <h2 className="text-2xl font-semibold mb-2">{product.name}</h2>
-        <p className="text-gray-600 text-lg font-semibold">
-          Price: ₹{cartCount > 0 ? (product.price * cartCount).toFixed(2) : product.price.toFixed(2)}
-        </p>
+        <p className="text-sm">{product.benfits}</p>
+        <p className="text-gray-600 text-lg font-semibold">Price: ₹{product.price}</p>
         <p className="text-gray-500 mb-4">{product.description}</p>
 
-        {/* Quantity Controls */}
+        {/* 🛒 Cart Buttons */}
         <div className="flex justify-center md:justify-start space-x-4">
-          {cartCount === 0 ? (
-            <button onClick={addItems} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-              Add to Cart
-            </button>
-          ) : (
-            <div className="flex items-center space-x-2">
-              <button onClick={decrement} className="bg-gray-300 text-black p-2 rounded-lg">
-                <Minus size={16} />
-              </button>
-              <span className="text-lg font-bold">{cartCount}</span>
-              <button onClick={increment} className="bg-gray-300 text-black p-2 rounded-lg">
-                <Plus size={16} />
-              </button>
-            </div>
-          )}
-          <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
-            Buy Now
+          <button 
+            onClick={() => addToCart(product)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+          >
+            Add to Cart
+          </button>
+
+          <button 
+            onClick={() => removeFromCart(product.id)}
+            className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
+          >
+            Remove
           </button>
         </div>
+
+        
+       
       </div>
+      </div>
+      
     </div>
   );
 }

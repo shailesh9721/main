@@ -1,20 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
+import { FaTimes } from "react-icons/fa"; // ❌ Close Icon
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const Navbar = ({ isMenuOpen, toggleMenu }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Toggle menu visibility on mobile
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
-
-  // Toggle dropdown visibility
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
   const closeDropdown = () => setIsDropdownOpen(false);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -30,31 +24,29 @@ const Navbar = () => {
 
   return (
     <>
-      {/* ✅ Navbar - Stays Below Header */}
-      <nav className="bg-white left-0 w-full shadow-md z-50 flex items-center justify-center sm:mt-[20px] md:mt-[20px] lg:mt-[5px]">
+      <nav
+        className={`fixed md:relative top-1 left-0 w-full md:w-auto h-full md:h-auto bg-white shadow-lg md:shadow-none transform lg:flex items-center justify-center ${
+          isMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        } transition-transform duration-300 ease-in-out z-50 md:flex md:items-center md:space-x-6`}
+      >
+        {/* ❌ Close Button for Mobile */}
+        <button
+          className="absolute top-3 right-4 text-gray-600 text-2xl md:hidden"
+          onClick={toggleMenu}
+        >
+          <FaTimes />
+        </button>
 
-        
-        {/* ✅ Mobile Hamburger Icon */}
-        <div className="flex justify-between items-center p-4 md:hidden w-full">
-          <div className="text-2xl font-semibold text-green-600">Logo</div>
-          <button onClick={toggleMenu} className="text-2xl">
-            {isMenuOpen ? "✖" : "☰"}
-          </button>
-        </div>
-
-        {/* ✅ Navigation Links (Dropdown for Mobile) */}
-        <ul className={`${
-          isMenuOpen ? "block" : "hidden"
-        } md:flex justify-center items-center space-x-6 py-2 text-green-600 w-full md:w-auto`}>
-
-          {[ 
+        {/* ✅ Navigation Links */}
+        <ul className="md:flex justify-center items-center space-x-6 py-2 text-green-600 w-full md:w-auto">
+          {[
             { name: "Home", path: "/" },
             { name: "Product Page", path: "/ProductPage" },
             { name: "Bank Details", path: "/BankDetails" },
-            { name: "Business Opportunity", path: "/BusinessOpportunity" },
+            { name: "Business Opportunity", path: "/Business Opportunity" },
             { name: "Blogs", path: "/BlogPage" },
             { name: "Gallery", path: "/Gallery" },
-            { name: "Login", path: "/LoginPage" },
+            { name: "Login", path: "/Login" },
             { name: "Register", path: "/RegistrationForm" },
           ].map(({ name, path }) => (
             <li key={path}>
@@ -65,7 +57,7 @@ const Navbar = () => {
                     ? "flex items-center border border-transparent hover:bg-green-500 p-2 hover:text-white"
                     : "text-gray-600 hover:bg-green-500 p-2 hover:text-white text-[14px]"
                 }
-                onClick={closeMenu}
+                onClick={toggleMenu} // Close menu on link click
               >
                 {name}
               </NavLink>
@@ -82,10 +74,9 @@ const Navbar = () => {
               <span>▼</span>
             </button>
 
-            {/* ✅ Dropdown Content */}
             {isDropdownOpen && (
               <ul className="absolute left-0 w-48 bg-white border rounded-lg shadow-lg z-10 p-0">
-                {[ 
+                {[
                   { name: "Category 1", path: "/category1" },
                   { name: "Category 2", path: "/category2" },
                   { name: "Category 3", path: "/category3" },
@@ -104,9 +95,6 @@ const Navbar = () => {
           </li>
         </ul>
       </nav>
-
-      {/* ✅ Padding to Prevent Overlap */}
-      
     </>
   );
 };

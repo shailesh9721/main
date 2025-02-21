@@ -22,20 +22,28 @@ import ProductDetails from "./components/ProductDetails";
 import ProductCardsList from "./components/ProductCardsList";
 import AutoScrollSlider from "./components/AutoScrollSlider";
 import CallingPage from "./components/CallingPage";
+import { Contact } from "lucide-react";
+import ContactPage from "./components/ContactPage";
+import CareersPage from "./components/CareersPage";
+import CartComponent from "./components/CartComponen";
+import TrackOrder from "./components/TrackOrder";
+
+
+
 
 const App = () => {
-  // 🛒 Cart state
+ 
   const [cart, setCart] = useState([]);
 
-  // ❤️ **Liked Products State (Object for Better Tracking)**
+  
   const [likedItems, setLikedItems] = useState({});
 
-  // 🛍️ **Add to Cart Function**
+  
   const addToCart = (product) => {
-    setCart((prev) => [...prev, product]);
+    setCart((prev) => [...cart, product]);
   };
 
-  // ❤️ **Handle Like Function (Fix)**
+  
   const handleLike = (product) => {
     setLikedItems((prevLikedItems) => ({
       ...prevLikedItems,
@@ -83,9 +91,36 @@ const App = () => {
           <Route path="/BankDetails" element={<BankDetails />} />
           <Route path="/BusinessOpportunity" element={<BusinessOpportunity />} />
           <Route path="/RegistrationForm" element={<RegistrationForm />} />
-          <Route path="/LoginPage" element={<LoginPage />} />
+          <Route path="/Login" element={<LoginPage />} />
           <Route path="/Gallery" element={<Gallery />} />
           <Route path="/BlogPage" element={<BlogPage />} />
+          <Route path="/About" element={<About />} />
+          <Route path="/LoginPage" element={<LoginPage />} />
+          <Route path="/Contact" element={<Contact />} />
+          <Route path="/call" element={<call />} />
+          <Route path="/ContactPage" element={<ContactPage />} />
+          <Route path="/CareersPage" element={<CareersPage />} />
+          <Route path="/TrackOrder" element={<TrackOrder />} />
+          
+          <Route path="/CartComponent" element={<CartComponent cart={cart} />} />
+          {/* <Route path="/cart" element={<Cart cart={cart} />} /> */}
+          <Route path="/" element={<>
+                <div className="flex items-center justify-center ml-2 mr-4">
+                  <AutoScrollSlider />
+                </div>
+                <ProductCardsList addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
+                <BrandPage />
+                <About />
+                <ProductGrid addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />
+                <VideoGrid />
+                <TestimonialSlider />
+                <BlogPage />
+                <ContactForm />
+                <Map />
+                
+
+              </>} />
+          
           <Route path="/ProductGrid" element={<ProductGrid addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />} />
           <Route path="/ProductPage" element={<ProductPage addToCart={addToCart} />} />
           <Route path="/ProductDetails" element={<ProductDetails addToCart={addToCart} handleLike={handleLike} likedItems={likedItems} />} />

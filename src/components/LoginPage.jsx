@@ -85,7 +85,7 @@ const LoginPage = () => {
             <button
               type="button"
               onClick={handleRefreshCaptcha}
-              className="bg-blue-500 text-white py-1 px-4 rounded-md hover:bg-blue-600"
+              className="bg-green-500 text-white py-1 px-4 rounded-md hover:bg-green-400"
             >
               Refresh
             </button>
@@ -121,7 +121,7 @@ const LoginPage = () => {
           <div>
             <button
               type="submit"
-              className="w-full py-2 bg-blue-500 text-white font-bold rounded-md hover:bg-blue-600"
+              className="w-full py-2 bg-green-500 text-white font-bold rounded-md hover:bg-green-400"
             >
               Sign In
             </button>

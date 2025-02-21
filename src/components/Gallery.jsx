@@ -59,7 +59,7 @@ const Gallery = () => {
             />
             <button
               onClick={handleCloseModal}
-              className="absolute top-4 right-4 text-white text-2xl font-bold hover:text-gray-300"
+              className="absolute top-4 right-4 text-black text-2xl font-bold hover:text-blue-700"
             >
               &times;
             </button>

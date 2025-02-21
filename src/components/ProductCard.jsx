@@ -1,7 +1,10 @@
+
 import React from "react";
 import { FaHeart, FaShoppingCart } from "react-icons/fa";
+import { useParams } from "react-router-dom";
 
 const ProductCard = ({ product, addToCart, handleLike, isLiked }) => {
+   const { id } = useParams();
   return (
     <div className="border p-4 rounded-lg shadow-md">
       <img src={product.image} alt={product.name} className="w-full h-40 object-cover rounded-md" />
@@ -21,7 +24,7 @@ const ProductCard = ({ product, addToCart, handleLike, isLiked }) => {
         className="ml-4 bg-green-500 text-white px-4 py-2 rounded-lg"
         onClick={() => addToCart(product)}
       >
-        <FaShoppingCart /> Add to Cart
+        <div className="flex items-center"> <FaShoppingCart /> <h1 className="ml-[0%]">Add to Cart</h1></div>
       </button>
     </div>
   );

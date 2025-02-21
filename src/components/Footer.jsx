@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
+import logo from "../assets/herbal.jpg"; 
 
 const Footer = () => {
   const [formData, setFormData] = useState({ name: '', email: '' });
@@ -40,18 +41,18 @@ const Footer = () => {
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Branding & Contact Info */}
         <div className="space-y-4">
-          <img src="/shaakhi-logo.png" alt="Shaakhi Logo" className="w-32" />
+          <img src={logo} alt="Shaakhi Logo" className="w-32" />
           <p className="text-gray-400">Your Trusted Brand</p>
           <div className="flex items-center space-x-3">
-            <FaMapMarkerAlt className="text-blue-400" />
+            <FaMapMarkerAlt className="text-green-700" />
             <p>123 Shaakhi Street, India</p>
           </div>
           <div className="flex items-center space-x-3">
-            <FaEnvelope className="text-blue-400" />
+            <FaEnvelope className="text-green-700" />
             <p>shaakhi@gmail.com</p>
           </div>
           <div className="flex items-center space-x-3">
-            <FaPhone className="text-blue-400" />
+            <FaPhone className="text-green-700" />
             <p>+91 98765 43210</p>
           </div>
         </div>
@@ -89,7 +90,7 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white font-bold py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+                className="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-300 transition duration-300"
               >
                 Subscribe
               </button>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ const RegistrationForm = () => {
     confirmPassword: "",
     termsAccepted: false,
   });
+  const [darkMode, setDarkMode] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -30,171 +32,87 @@ const RegistrationForm = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <form
+    <div className={`flex justify-center items-center min-h-screen p-6 transition-all duration-500 ${darkMode ? 'bg-gray-900 text-white' : 'bg-gradient-to-r from-green-400 to-blue-500 text-gray-800'}`}>
+      <div className="absolute top-4 right-4">
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          className="p-2 rounded-full shadow-md transition-all duration-300 focus:outline-none bg-gray-300 dark:bg-gray-700"
+        >
+          {darkMode ? "☀️" : "🌙"}
+        </button>
+      </div>
+
+      <motion.form
         onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-lg shadow-lg w-96"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className={`p-8 rounded-lg shadow-xl w-96 transition-all duration-500 ${darkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-800'}`}
       >
         <h1 className="text-3xl font-bold text-center mb-6">Register</h1>
 
-        {/* Name */}
-        <div className="mb-4">
-          <label htmlFor="name" className="block text-gray-700">Name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
+        <div className="space-y-4">
+          {["name", "sponsorId", "phone", "email", "pancard", "password", "confirmPassword"].map((id) => (
+            <div key={id}>
+              <label htmlFor={id} className="block font-semibold">
+                {id.charAt(0).toUpperCase() + id.slice(1)}
+              </label>
+              <input
+                type={id.includes("password") ? "password" : "text"}
+                id={id}
+                name={id}
+                value={formData[id]}
+                onChange={handleChange}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:outline-none bg-transparent"
+                required
+              />
+            </div>
+          ))}
 
-        {/* Sponsor ID (Left) */}
-        <div className="mb-4 flex space-x-4">
-          <div className="w-full">
-            <label htmlFor="sponsorId" className="block text-gray-700">Sponsor ID</label>
+          <div className="flex items-center space-x-4">
+            {["Left", "Right"].map((side) => (
+              <label key={side} className="flex items-center space-x-2">
+                <input
+                  type="radio"
+                  name="side"
+                  value={side.toLowerCase()}
+                  onChange={handleChange}
+                  className="form-radio text-green-500"
+                />
+                <span>{side}</span>
+              </label>
+            ))}
+          </div>
+
+          <div className="flex items-center">
             <input
-              type="text"
-              id="sponsorId"
-              name="sponsorId"
-              value={formData.sponsorId}
+              type="checkbox"
+              id="terms"
+              name="termsAccepted"
+              checked={formData.termsAccepted}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              className="form-checkbox text-green-500"
             />
-          </div>
-          {/* Radio buttons for left / right */}
-          <div className="flex items-center space-x-2">
-            <label>
-              <input
-                type="radio"
-                name="side"
-                value="left"
-                onChange={handleChange}
-                className="form-radio"
-              />
-              Left
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="side"
-                value="right"
-                onChange={handleChange}
-                className="form-radio"
-              />
-              Right
+            <label htmlFor="terms" className="ml-2">
+              I accept the terms and conditions
             </label>
           </div>
         </div>
 
-        {/* Phone */}
-        <div className="mb-4">
-          <label htmlFor="phone" className="block text-gray-700">Phone</label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            value={formData.phone}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
-
-        {/* Email */}
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-gray-700">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
-
-        {/* Pancard */}
-        <div className="mb-4">
-          <label htmlFor="pancard" className="block text-gray-700">Pancard</label>
-          <input
-            type="text"
-            id="pancard"
-            name="pancard"
-            value={formData.pancard}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
-
-        {/* Password */}
-        <div className="mb-4">
-          <label htmlFor="password" className="block text-gray-700">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
-
-        {/* Confirm Password */}
-        <div className="mb-4">
-          <label htmlFor="confirmPassword" className="block text-gray-700">Confirm Password</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md"
-            required
-          />
-        </div>
-
-        {/* Terms and Conditions Checkbox */}
-        <div className="flex items-center mb-4">
-          <input
-            type="checkbox"
-            id="terms"
-            name="termsAccepted"
-            checked={formData.termsAccepted}
-            onChange={handleChange}
-            className="form-checkbox"
-          />
-          <label htmlFor="terms" className="ml-2 text-gray-700">I accept the terms and conditions</label>
-        </div>
-
-        {/* Forget Password */}
-        <div className="mb-4">
-          <a href="/forgot-password" className="text-sm text-blue-500 hover:underline">
-            Forgot Password?
-          </a>
-        </div>
-
-        {/* Register Button */}
-        <div className="mb-4">
+        <div className="mt-6 flex flex-col space-y-4">
           <button
             type="submit"
-            className="w-full py-2 bg-blue-500 text-white font-bold rounded-md hover:bg-blue-600"
+            className="w-full py-2 bg-green-500 text-white font-bold rounded-md hover:bg-green-600 transition"
           >
             Register
           </button>
-        </div>
 
-        {/* Sign In and Home Links */}
-        <div className="flex justify-between text-sm text-gray-600">
-          <a href="/signin" className="hover:text-blue-500">Sign In</a>
-          <a href="/" className="hover:text-blue-500">Home</a>
+          <div className="flex justify-between text-sm">
+            <a href="/signin" className="hover:text-green-500">Sign In</a>
+            <a href="/" className="hover:text-green-500">Home</a>
+          </div>
         </div>
-      </form>
+      </motion.form>
     </div>
   );
 };

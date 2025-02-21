@@ -19,7 +19,7 @@ const AutoScrollSlider = () => {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="relative w-full overflow-hidden z-0 ">
       {/* Image Wrapper */}
       <div
         className="flex transition-transform duration-700 ease-in-out"
