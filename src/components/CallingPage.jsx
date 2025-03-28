@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const CallingPage = () => {
   return (
-    <div className='bg-[#254e40] text-white h-7 flex items-center justify-center md:justify-end px-4 gap-4 text-xs md:text-sm'>
+    <div className='bg-[#254e40]  text-white h-7 flex items-center justify-center md:justify-end px-4 gap-4 text-xs md:text-sm'>
 
       <Link to="/CareersPage" className="hover:text-green-400 transition">Careers</Link>
       <span className='text-green-500'>|</span>

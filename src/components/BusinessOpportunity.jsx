@@ -8,14 +8,14 @@ const BusinessOpportunity = () => {
        <div  className=" ml-20 mr-20 mt-10 "><img className="w-full  bg-cover bg-center rounded-lg" src="https://www.shaakhiherbals.in/market/business.jpg " alt="" /></div>
        <div className="ml-20 mr-20 mb-10">
        <p className='mt-10'>"Established in 2014,
-         SHAAKHI HERBALSwas founded with the mission to bring the benefits of Ayurveda to everyone,
+       Herbal Medic Nature Leaveswas founded with the mission to bring the benefits of Ayurveda to everyone,
          at an affordable price. Recognized by Startup India,
-          SHAAKHI HERBALSis dedicated to providing the highest quality ayurvedic products,
+         Herbal Medic Nature Leavesis dedicated to providing the highest quality ayurvedic products,
            herbal cosmetics, single herbs,
             mixed spices and honey. Our vision is to help people live healthy and balanced life through the power of Ayurveda.
             </p>
             <p className='mt-10'>
-            Over the years, SHAAKHI HERBALShas received an overwhelming response from customers all over the country,
+            Over the years, Herbal Medic Nature Leaveshas received an overwhelming response from customers all over the country,
              and also they recommend our products to their friends and family membersproving the effectiveness of our products.
               Join us on our journey to promote holistic wellness through Ayurveda."
             </p>

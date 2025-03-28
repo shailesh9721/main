@@ -5,14 +5,14 @@ const Gallery = () => {
   const [currentImage, setCurrentImage] = useState(null);
 
   const images = [
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240310-WA0007.jpg", alt: "Image 1", caption: "Image 1" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240310-WA0046.jpg", alt: "Image 2", caption: "Image 2" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240310-WA0037.jpg", alt: "Image 3", caption: "Image 3" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240330-WA0040.jpg", alt: "Image 4", caption: "Image 4" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240310-WA0049.jpg", alt: "Image 5", caption: "Image 5" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240218-WA0020.jpg", alt: "Image 6", caption: "Image 6" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240218-WA0049.jpg", alt: "Image 7", caption: "Image 7" },
-    { src: "https://www.shaakhiherbals.in/upload/IMG-20240330-WA0049.jpg", alt: "Image 8", caption: "Image 8" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240310-WA0007.jpg", alt: "Image 1", caption: "Image 1" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240310-WA0046.jpg", alt: "Image 2", caption: "Image 2" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240310-WA0037.jpg", alt: "Image 3", caption: "Image 3" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240330-WA0040.jpg", alt: "Image 4", caption: "Image 4" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240310-WA0049.jpg", alt: "Image 5", caption: "Image 5" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240218-WA0020.jpg", alt: "Image 6", caption: "Image 6" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240218-WA0049.jpg", alt: "Image 7", caption: "Image 7" },
+    { src: "https://www.HerbalMedicNatureLeaves.in/upload/IMG-20240330-WA0049.jpg", alt: "Image 8", caption: "Image 8" },
   ];
 
   const handleImageClick = (image) => {

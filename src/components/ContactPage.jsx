@@ -6,7 +6,7 @@ const ContactPage = () => {
   const [darkMode, setDarkMode] = useState(false);
   
   return (
-    <div className={`flex flex-col items-center min-h-screen p-6 transition-all duration-500 ${darkMode ? 'bg-gray-900 text-white' : 'bg-gradient-to-r from-blue-400 to-green-500 text-gray-800'}`}>
+    <div className={`flex flex-col items-center min-h-screen p-6 transition-all duration-500 ${darkMode ? 'bg-gray-900 text-white' : ' text-gray-800'}`}>
       <div className="absolute top-4 right-4">
         <button
           onClick={() => setDarkMode(!darkMode)}
@@ -17,9 +17,9 @@ const ContactPage = () => {
       </div>
       
       <motion.div 
-        initial={{ opacity: 0, y: -50 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.5 }} 
+        // initial={{ opacity: 0, y: -50 }} 
+        // animate={{ opacity: 1, y: 0 }} 
+        // transition={{ duration: 0.5 }} 
         className={`p-8 rounded-lg shadow-xl max-w-2xl w-full transition-all duration-500 ${darkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-800'}`}
       >
         <h1 className="text-4xl font-bold text-center mb-6">Contact Us</h1>

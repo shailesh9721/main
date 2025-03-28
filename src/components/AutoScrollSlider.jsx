@@ -19,7 +19,7 @@ const AutoScrollSlider = () => {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden z-0 ">
+    <div className="relative w-full overflow-hidden">
       {/* Image Wrapper */}
       <div
         className="flex transition-transform duration-700 ease-in-out"
@@ -36,7 +36,7 @@ const AutoScrollSlider = () => {
             <img
               src={img}
               alt={`Slide ${index + 1}`}
-              className="w-full h-[250px] sm:h-[400px] md:h-[500px] lg:h-[600px] object-cover cursor-pointer"
+              className="w-full h-[50vh] min-h-[200px] max-h-[600px] sm:h-[60vh] md:h-[70vh] lg:h-[80vh] object-cover cursor-pointer"
             />
           </a>
         ))}

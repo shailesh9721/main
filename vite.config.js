@@ -7,5 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(),],
   server: {
     port: 5175, // Ensure this is not blocked by another process
+    
   },
+  
 })

@@ -4,24 +4,35 @@ import { CiDeliveryTruck } from "react-icons/ci";
 import { GoPerson } from "react-icons/go";
 import { MdOutlineGroups } from "react-icons/md";
 import { Link } from "react-router-dom";
-import logo from "../assets/herbal.jpg"; // Ensure the path is correct
+import herbal from "../assets/herbal.jpg"; // Ensure the path is correct
 import Navbar from "./Navbar"; // Import the Navbar component
 
-const Header = ({ cart, handleLike, likeCount }) => {
+  
+  const Header = ({ cart, handleLike, likeCount,setSearchTerm,searchTerm}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false); // State to control Navbar visibility
+  // const [searchTerm, setSearchTerm] = useState("");
+  
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen); // Toggle Navbar visibility
   };
+ 
+  
 
   return (
     <>
       {/* ✅ Header */}
-      <header className="w-full h-18 bg-white shadow-md px-4 border-b-gray-500 z-50">
+      <header className="  w-full h-18 bg-white shadow-md px-4 border-b-gray-500 z-50  ">
         <div className="container mx-auto flex items-center justify-between h-full">
           {/* 🔰 Logo */}
           <div className="flex items-center h-full">
-            <Link to="/"><img src={logo} alt="Shaakhi Herbals" className="h-12 md:h-14 lg:h-16" /></Link>
+            <Link to="/">
+              <img
+                src={herbal}
+                alt=""
+                className="h-12 md:h-14 lg:h-16  left-0 "
+              />
+            </Link>
           </div>
 
           {/* 🔎 Search Bar */}
@@ -30,9 +41,12 @@ const Header = ({ cart, handleLike, likeCount }) => {
               <input
                 type="text"
                 placeholder="Search for products"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                // onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full p-2 border border-gray-400 bg-gray-100 outline-none text-gray-700 rounded-sm pr-12"
               />
-              <button className="absolute right-2 top-1/2 transform -translate-y-1/2 text-green-500 px-4 py-2 rounded-lg">
+              <button className="absolute bg-[#fa9527] right-0 top-1/2 transform -translate-y-1/2 text-white px-4 py-3 rounded-r-sm">
                 <FaSearch />
               </button>
             </div>
@@ -49,14 +63,14 @@ const Header = ({ cart, handleLike, likeCount }) => {
             </Link>
 
             <Link
-              to="/TrackOrder"
+              to="/OrderTrackingPage"
               className="flex items-center hover:bg-green-500 rounded-lg p-2 hover:text-white cursor-pointer"
             >
               <CiDeliveryTruck className="text-xl mr-1" />
               <span>Track Order</span>
             </Link>
 
-            <Link to="/LoginPage">
+            <Link to="/AuthPage">
               <div className="flex items-center hover:bg-green-500 rounded-lg p-2 hover:text-white cursor-pointer">
                 <GoPerson className="text-xl mr-1" />
                 <span>Login</span>
@@ -64,24 +78,29 @@ const Header = ({ cart, handleLike, likeCount }) => {
             </Link>
 
             {/* ❤️ Like Button */}
-            <div className="relative cursor-pointer hover:scale-110 transition" onClick={handleLike}>
-              <FaHeart className="text-2xl text-gray-700" />
-              {likeCount > 0 && (
+            <div
+              className="relative cursor-pointer hover:scale-110 transition"
+              onClick={handleLike}
+            ><Link to="/Wishlist"><FaHeart className="text-2xl text-gray-700" /></Link>
+             
+              {/* {likeCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
                   {likeCount}
                 </span>
-              )}
+              )} */}
             </div>
 
             {/* 🛒 Cart */}
-            <Link to="/CartComponent"><div className="relative cursor-pointer hover:scale-110 transition">
-              <FaShoppingCart className="text-2xl text-gray-700" />
-              {cart.length > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
-                  {cart.length}
-                </span>
-              )}
-            </div></Link>
+            <Link to="/CartComponent">
+              <div className="relative cursor-pointer hover:scale-110 transition">
+                <FaShoppingCart className="text-2xl text-gray-700" />
+                {cart.length > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
+                    {cart.length}
+                  </span>
+                )}
+              </div>
+            </Link>
           </div>
 
           {/* 📱 Hamburger Menu Button (Mobile) */}
@@ -115,7 +134,7 @@ const Header = ({ cart, handleLike, likeCount }) => {
         </Link>
 
         <Link
-          to="/LoginPage"
+          to="/AuthPage"
           className="flex flex-col items-center text-gray-700 hover:text-green-500"
         >
           <GoPerson className="text-2xl" />
@@ -123,7 +142,10 @@ const Header = ({ cart, handleLike, likeCount }) => {
         </Link>
 
         {/* ❤️ Like Button */}
-        <div className="relative flex flex-col items-center text-gray-700 hover:text-red-500 cursor-pointer" onClick={handleLike}>
+        <div
+          className="relative flex flex-col items-center text-gray-700 hover:text-red-500 cursor-pointer"
+          onClick={handleLike}
+        >
           <FaHeart className="text-2xl" />
           {likeCount > 0 && (
             <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
@@ -134,19 +156,17 @@ const Header = ({ cart, handleLike, likeCount }) => {
         </div>
 
         {/* 🛒 Cart */}
-        
+
         <Link to="/CartComponent">
-        <div className="relative flex flex-col items-center text-gray-700 hover:text-green-500 cursor-pointer">
-        
-          <FaShoppingCart className="text-2xl" />
-          {cart.length > 0 && (
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
-              {cart.length}
-            </span>
-          )}
-          <span className="text-sm">Cart</span>
-          
-        </div>
+          <div className="relative flex flex-col items-center text-gray-700 hover:text-green-500 cursor-pointer">
+            <FaShoppingCart className="text-2xl" />
+            {cart.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
+                {cart.length}
+              </span>
+            )}
+            <span className="text-sm">Cart</span>
+          </div>
         </Link>
       </div>
     </>

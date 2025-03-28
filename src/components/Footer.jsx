@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
 import logo from "../assets/herbal.jpg"; 
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const [formData, setFormData] = useState({ name: '', email: '' });
@@ -41,15 +42,15 @@ const Footer = () => {
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Branding & Contact Info */}
         <div className="space-y-4">
-          <img src={logo} alt="Shaakhi Logo" className="w-32" />
+          <img src={logo} alt="Herbal Medic Nature Leaves Logo" className="w-32" />
           <p className="text-gray-400">Your Trusted Brand</p>
           <div className="flex items-center space-x-3">
             <FaMapMarkerAlt className="text-green-700" />
-            <p>123 Shaakhi Street, India</p>
+            <p>123 Herbal Medic Nature Leaves Street, India</p>
           </div>
           <div className="flex items-center space-x-3">
             <FaEnvelope className="text-green-700" />
-            <p>shaakhi@gmail.com</p>
+            <p>HerbalMedicNatureLeaves@gmail.com</p>
           </div>
           <div className="flex items-center space-x-3">
             <FaPhone className="text-green-700" />
@@ -90,7 +91,7 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-300 transition duration-300"
+                className="w-full bg-[#298e4d] text-white font-bold py-2 rounded-lg hover:bg-green-300 transition duration-300"
               >
                 Subscribe
               </button>
@@ -103,7 +104,7 @@ const Footer = () => {
           <h3 className="text-xl font-semibold">Quick Links</h3>
           <ul className="space-y-2 text-gray-400">
             <li>
-              <a href="#" className="hover:text-white transition">Terms & Conditions</a>
+              <Link to="/TermsAndConditions" href="#" className="hover:text-white transition">Terms & Conditions</Link>
             </li>
             <li>
               <a href="#" className="hover:text-white transition">Privacy Policy</a>
@@ -130,7 +131,7 @@ const Footer = () => {
 
       {/* Bottom Section */}
       <div className="border-t border-gray-700 mt-8 pt-4 text-center text-gray-400">
-        <p>© {new Date().getFullYear()} Shaakhi. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Herbal Medic Nature Leaves. All rights reserved.</p>
       </div>
     </footer>
   );

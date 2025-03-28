@@ -45,7 +45,9 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-cover bg-center" style={{ backgroundImage: "url('https://www.shaakhiherbals.in/market/business.jpg')" }}>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-cover bg-center "
+    //  style={{ backgroundImage: "url('https://www.HerbalMedicNatureLeaves.in/market/business.jpg')"  }}
+     >
       <div className="bg-white bg-opacity-80 p-8 rounded-lg shadow-lg w-96">
         <h1 className="text-3xl font-bold text-center mb-6">Login</h1>
 
@@ -133,7 +135,9 @@ const LoginPage = () => {
             <a href="/signup" className="hover:text-blue-500">Sign Up</a>
           </div>
         </form>
+       
       </div>
+      <div><img src="https://www.bighaat.com/_next/image?url=%2Fimages%2FloginIllustration.png&w=3840&q=75" alt="" /></div>
     </div>
   );
 };

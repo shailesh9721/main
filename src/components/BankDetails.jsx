@@ -5,7 +5,7 @@ import { FaRegCopy } from "react-icons/fa";
 const BankDetails = () => {
   const [showQR, setShowQR] = useState(false);
   const accountDetails = {
-    accountHolder: "Shaakhi Herbals Pvt Ltd",
+    accountHolder: "Herbal Medic Nature Leaves Pvt Ltd",
     accountNumber: "10136681901",
     bankName: "IDFC Bank",
     ifscCode: "IDFB0012345",

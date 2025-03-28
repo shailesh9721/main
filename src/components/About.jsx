@@ -22,7 +22,7 @@ const About = () => {
         {/* Text Content */}
         <div className="w-full md:w-1/2 text-gray-700 text-lg leading-relaxed">
           <p>
-            <strong>SHAAKHI HERBALS Pvt. Ltd.</strong> is an ayurvedic company 
+            <strong>AYURVEDIC MEDICATIONS HERBALS Pvt. Ltd.</strong> is an ayurvedic company 
             incorporated in 2023, founded with the mission of bringing ancient wisdom 
             to modern lives.
           </p>
@@ -37,7 +37,7 @@ const About = () => {
             natural ingredients.
           </p>
           <p className="mt-4">
-            At SHAAKHI HERBALS, we are committed to promoting wellness and helping people live their best lives.
+            At AYURVEDIC MEDICATIONS HERBALS, we are committed to promoting wellness and helping people live their best lives.
           </p>
         </div>
       </div>
