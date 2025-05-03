@@ -1,126 +1,176 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate,Link } from "react-router-dom";
+
 const AuthPage = () => {
+  const [users, setUsers] = useState([]);
   const [activeTab, setActiveTab] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
   const [signupData, setSignupData] = useState({
-    fullName: "",
+    name: "",
     email: "",
+    age: "",
+    phone: "",
     password: "",
-    confirmPassword: "",
+    confirmpassword: "",
+    pancardNumber: "",
     sponsorId: "",
-    panCard: "",
-    position: "", // New field for Left/Right selection
+    position: "",
   });
   const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState("");
 
-  // Validation for Login Form
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+
+  // ✅ यूजर्स को फेच करें
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/users");
+      if (!response.ok) throw new Error("Failed to fetch users");
+      const data = await response.json();
+      setUsers(data);
+    } catch (error) {
+      setMessage("❌ Failed to load users");
+    }
+  };
+
+  // ✅ लॉगिन वैलिडेशन
   const validateLogin = () => {
     const newErrors = {};
-
-    if (!loginData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(loginData.email)) {
+    if (!loginData.email.trim()) newErrors.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(loginData.email))
       newErrors.email = "Email is invalid";
-    }
-
-    if (!loginData.password.trim()) {
-      newErrors.password = "Password is required";
-    } else if (loginData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-
+    if (!loginData.password.trim()) newErrors.password = "Password is required";
+    else if (!/^\d{6}$/.test(loginData.password))
+      newErrors.password = "Password must be exactly 6 digits";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // Validation for Signup Form
+  // ✅ साइनअप वैलिडेशन
   const validateSignup = () => {
     const newErrors = {};
 
-    if (!signupData.fullName.trim()) {
-      newErrors.fullName = "Full Name is required";
-    }
-
-    if (!signupData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(signupData.email)) {
+    if (!signupData.name.trim()) newErrors.name = "Name is required";
+    if (!signupData.email.trim()) newErrors.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(signupData.email))
       newErrors.email = "Email is invalid";
-    }
-
-    if (
-      signupData.sponsorId &&
-      !/^[A-Z0-9]{6,10}$/i.test(signupData.sponsorId)
-    ) {
-      newErrors.sponsorId = "Invalid Sponsor ID format";
-    }
-
-    if (!signupData.panCard.trim()) {
-      newErrors.panCard = "PAN Card number is required";
-    } else if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(signupData.panCard)) {
-      newErrors.panCard = "Invalid PAN Card format";
-    }
-
-    if (!signupData.position) {
+    if (!signupData.age) newErrors.age = "Age is required";
+    else if (isNaN(signupData.age) || signupData.age < 1)
+      newErrors.age = "Age must be a valid number";
+    if (!signupData.phone.trim()) newErrors.phone = "Phone number is required";
+    else if (!/^\d{10}$/.test(signupData.phone))
+      newErrors.phone = "Phone number must be exactly 10 digits";
+    if (!signupData.password.trim()) newErrors.password = "Password is required";
+    else if (!/^\d{6}$/.test(signupData.password))
+      newErrors.password = "Password must be exactly 6 digits";
+    if (!signupData.confirmpassword.trim())
+      newErrors.confirmpassword = "Please confirm your password";
+    else if (signupData.password !== signupData.confirmpassword)
+      newErrors.confirmpassword = "Passwords do not match";
+    if (!signupData.pancardNumber.trim())
+      newErrors.pancardNumber = "PAN Card number is required";
+    else if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(signupData.pancardNumber))
+      newErrors.pancardNumber = "Invalid PAN Card format";
+    if (!signupData.sponsorId.trim())
+      newErrors.sponsorId = "Sponsor ID is required";
+    else if (!/^[a-zA-Z0-9]{6,12}$/.test(signupData.sponsorId))
+      newErrors.sponsorId = "Sponsor ID must be alphanumeric (6-12 characters)";
+    if (!signupData.position)
       newErrors.position = "Please select a position (Left or Right)";
-    }
-
-    if (!signupData.password.trim()) {
-      newErrors.password = "Password is required";
-    } else if (signupData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
-    }
-
-    if (!signupData.confirmPassword.trim()) {
-      newErrors.confirmPassword = "Please confirm your password";
-    } else if (signupData.password !== signupData.confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
-    }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // Handle Login Form Submission
+  // ✅ लॉगिन सबमिट हैंडलर
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
+    
     if (validateLogin()) {
       setIsLoading(true);
       try {
-        console.log("Login Submitted", loginData);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
+        const response = await fetch("http://localhost:5000/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(loginData),
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Login failed");
+        }
+
+        setMessage(data.message); // "✅ Login successful!"
         setLoginData({ email: "", password: "" });
         setErrors({});
+        // यहाँ आप चाहें तो यूजर को किसी दूसरी स्क्रीन पर रीडायरेक्ट कर सकते हैं
       } catch (error) {
-        setErrors({ general: "Login failed. Please try again." });
+        setErrors({ general: error.message });
       } finally {
         setIsLoading(false);
       }
     }
   };
 
-  // Handle Signup Form Submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    localStorage.setItem("user", JSON.stringify(formData));
+    setIsLoggedIn(true); // Update parent App.jsx state
+    alert("Registration Successful!");
+    setFormData({ name: "", email: "", password: "" }); // Reset form
+    navigate("/");
+  };
+
+  // ✅ साइनअप सबमिट हैंडलर
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
+    localStorage.setItem("user", JSON.stringify(formData));
+    setIsLoggedIn(true); // Update parent App.jsx state
+    alert("Registration Successful!");
+    setFormData({
+      name: "",
+      email: "",
+      age: "",
+      phone: "",
+      password: "",
+      confirmpassword: "",
+      pancardNumber: "",
+      sponsorId: "",
+      position: "",
+    }); // Reset form
+    navigate("/");
     if (validateSignup()) {
       setIsLoading(true);
       try {
-        console.log("Signup Submitted", signupData);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        setSignupData({
-          fullName: "",
-          email: "",
-          password: "",
-          confirmPassword: "",
-          sponsorId: "",
-          panCard: "",
-          position: "",
+        const response = await fetch("http://localhost:5000/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(signupData),
         });
-        setErrors({});
+        const data = await response.json();
+        setMessage(data.message || data.error);
+        if (response.ok) {
+          setSignupData({
+            name: "",
+            email: "",
+            age: "",
+            phone: "",
+            password: "",
+            confirmpassword: "",
+            pancardNumber: "",
+            sponsorId: "",
+            position: "",
+          });
+          fetchUsers();
+        }
       } catch (error) {
         setErrors({ general: "Signup failed. Please try again." });
       } finally {
@@ -129,36 +179,38 @@ const AuthPage = () => {
     }
   };
 
-  // Handle Login Form Input Change
+  // ✅ लॉगिन इनपुट चेंज हैंडलर
   const handleLoginChange = (e) => {
     const { name, value } = e.target;
-    setLoginData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setLoginData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
-  // Handle Signup Form Input Change
   const handleSignupChange = (e) => {
-    const { name, value } = e.target;
-    setSignupData((prev) => ({
-      ...prev,
+    const { name, value, type } = e.target;
+  
+    // Updated with signupData spread (not preferred but works)
+    setSignupData({
+      ...signupData,
       [name]: value,
-    }));
+    });
+  
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
+      setErrors((prev) => ({
+        ...prev,
+        [name]: "",
+      }));
     }
   };
+  
 
+  
   return (
     <div className="min-h-screen bg-gray-100 flex">
-      {/* Main Container */}
-      <div className="w-full lg:w-full flex flex-col">
-        {/* Header */}
-        <header className="">
+      <div className="w-full flex flex-col">
+        <header>
           <div className="container mx-auto px-4 py-4 flex justify-center">
             <nav className="flex space-x-8 border-b-2 border-gray-200">
               <button
@@ -185,11 +237,18 @@ const AuthPage = () => {
           </div>
         </header>
 
-        {/* Main Content */}
-        <main className="flex-grow flex  justify-center p-4 mt-5">
-          <div className="bg-gray-100  rounded-lg w-full max-w-md p-8">
+        <main className="flex-grow flex justify-center p-4 mt-5">
+          <div className="bg-gray-100 rounded-lg w-full max-w-md p-8">
+            {/* {message && (
+              <p className="text-center text-red-500 mb-4">{message}</p>
+            )} */}
+            {isLoading && (
+              <div className="flex justify-center mb-4">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-900"></div>
+              </div>
+            )}
+
             {activeTab === "login" ? (
-              // Login Form
               <form onSubmit={handleLoginSubmit}>
                 <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
                 {errors.general && (
@@ -197,7 +256,6 @@ const AuthPage = () => {
                     {errors.general}
                   </p>
                 )}
-
                 <div className="mb-4">
                   <label
                     htmlFor="login-email"
@@ -222,7 +280,6 @@ const AuthPage = () => {
                     <p className="text-red-500 text-sm mt-1">{errors.email}</p>
                   )}
                 </div>
-
                 <div className="mb-4">
                   <label
                     htmlFor="login-password"
@@ -241,7 +298,7 @@ const AuthPage = () => {
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Enter your password"
+                    placeholder="Enter your 6-digit password"
                   />
                   {errors.password && (
                     <p className="text-red-500 text-sm mt-1">
@@ -249,7 +306,6 @@ const AuthPage = () => {
                     </p>
                   )}
                 </div>
-
                 <button
                   type="submit"
                   disabled={isLoading}
@@ -261,15 +317,17 @@ const AuthPage = () => {
                 >
                   {isLoading ? "Logging in..." : "Login"}
                 </button>
-
                 <p className="text-center mt-4 text-gray-600">
                   Forgot Password?{" "}
-                 
-                  <Link to="/ResetPassword" className="text-blue-600 hover:underline">Reset</Link>
+                  <Link
+                    to="/ResetPassword"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Reset
+                  </Link>
                 </p>
               </form>
             ) : (
-              // Signup Form
               <form onSubmit={handleSignupSubmit}>
                 <h2 className="text-2xl font-bold text-center mb-6">
                   Create Your Account
@@ -279,34 +337,30 @@ const AuthPage = () => {
                     {errors.general}
                   </p>
                 )}
-
                 <div className="mb-4">
                   <label
-                    htmlFor="signup-fullname"
+                    htmlFor="signup-name"
                     className="block text-gray-700 mb-2"
                   >
-                    Full Name
+                    Name
                   </label>
                   <input
                     type="text"
-                    id="signup-fullname"
-                    name="fullName"
-                    value={signupData.fullName}
+                    id="signup-name"
+                    name="name"
+                    value={signupData.name}
                     onChange={handleSignupChange}
                     className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 ${
-                      errors.fullName
+                      errors.name
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Enter your full name"
+                    placeholder="Enter your name"
                   />
-                  {errors.fullName && (
-                    <p className="text-red-500 text-sm mt-1">
-                      {errors.fullName}
-                    </p>
+                  {errors.name && (
+                    <p className="text-red-500 text-sm mt-1">{errors.name}</p>
                   )}
                 </div>
-
                 <div className="mb-4">
                   <label
                     htmlFor="signup-email"
@@ -331,13 +385,61 @@ const AuthPage = () => {
                     <p className="text-red-500 text-sm mt-1">{errors.email}</p>
                   )}
                 </div>
-
+                <div className="mb-4">
+                  <label
+                    htmlFor="signup-age"
+                    className="block text-gray-700 mb-2"
+                  >
+                    Age
+                  </label>
+                  <input
+                    type="number"
+                    id="signup-age"
+                    name="age"
+                    value={signupData.age}
+                    onChange={handleSignupChange}
+                    className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 ${
+                      errors.age
+                        ? "border-red-500 focus:ring-red-500"
+                        : "border-gray-300 focus:ring-blue-500"
+                    }`}
+                    placeholder="Enter your age"
+                  />
+                  {errors.age && (
+                    <p className="text-red-500 text-sm mt-1">{errors.age}</p>
+                  )}
+                </div>
+                <div className="mb-4">
+                  <label
+                    htmlFor="signup-phone"
+                    className="block text-gray-700 mb-2"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    id="signup-phone"
+                    name="phone"
+                    value={signupData.phone}
+                    onChange={handleSignupChange}
+                    className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 ${
+                      errors.phone
+                        ? "border-red-500 focus:ring-red-500"
+                        : "border-gray-300 focus:ring-blue-500"
+                    }`}
+                    placeholder="Enter your 10-digit phone number"
+                    maxLength={10}
+                  />
+                  {errors.phone && (
+                    <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+                  )}
+                </div>
                 <div className="mb-4">
                   <label
                     htmlFor="signup-sponsor"
                     className="block text-gray-700 mb-2"
                   >
-                    Sponsor ID (Optional)
+                    Sponsor ID
                   </label>
                   <input
                     type="text"
@@ -350,7 +452,7 @@ const AuthPage = () => {
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Enter Sponsor ID (if applicable)"
+                    placeholder="Enter Sponsor ID (6-12 alphanumeric)"
                   />
                   {errors.sponsorId && (
                     <p className="text-red-500 text-sm mt-1">
@@ -358,8 +460,6 @@ const AuthPage = () => {
                     </p>
                   )}
                 </div>
-
-                {/* Left/Right Radio Buttons */}
                 <div className="mb-4">
                   <label className="block text-gray-700 mb-2">
                     Select Position
@@ -369,8 +469,8 @@ const AuthPage = () => {
                       <input
                         type="radio"
                         name="position"
-                        value="left"
-                        checked={signupData.position === "left"}
+                        value="Left"
+                        checked={signupData.position === "Left"}
                         onChange={handleSignupChange}
                         className="mr-2"
                       />
@@ -380,8 +480,8 @@ const AuthPage = () => {
                       <input
                         type="radio"
                         name="position"
-                        value="right"
-                        checked={signupData.position === "right"}
+                        value="Right"
+                        checked={signupData.position === "Right"}
                         onChange={handleSignupChange}
                         className="mr-2"
                       />
@@ -394,7 +494,6 @@ const AuthPage = () => {
                     </p>
                   )}
                 </div>
-
                 <div className="mb-4">
                   <label
                     htmlFor="signup-pancard"
@@ -405,27 +504,26 @@ const AuthPage = () => {
                   <input
                     type="text"
                     id="signup-pancard"
-                    name="panCard"
-                    value={signupData.panCard}
+                    name="pancardNumber"
+                    value={signupData.pancardNumber}
                     onChange={handleSignupChange}
                     className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 ${
-                      errors.panCard
+                      errors.pancardNumber
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
                     placeholder="Enter your PAN Card number"
                     maxLength={10}
                   />
-                  {errors.panCard && (
+                  {errors.pancardNumber && (
                     <p className="text-red-500 text-sm mt-1">
-                      {errors.panCard}
+                      {errors.pancardNumber}
                     </p>
                   )}
                   <p className="text-xs text-gray-500 mt-1">
                     PAN Card format: ABCDE1234F
                   </p>
                 </div>
-
                 <div className="mb-4">
                   <label
                     htmlFor="signup-password"
@@ -444,7 +542,7 @@ const AuthPage = () => {
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Create a password"
+                    placeholder="Enter 6-digit password"
                   />
                   {errors.password && (
                     <p className="text-red-500 text-sm mt-1">
@@ -452,7 +550,6 @@ const AuthPage = () => {
                     </p>
                   )}
                 </div>
-
                 <div className="mb-4">
                   <label
                     htmlFor="signup-confirm-password"
@@ -463,23 +560,22 @@ const AuthPage = () => {
                   <input
                     type="password"
                     id="signup-confirm-password"
-                    name="confirmPassword"
-                    value={signupData.confirmPassword}
+                    name="confirmpassword"
+                    value={signupData.confirmpassword}
                     onChange={handleSignupChange}
                     className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 ${
-                      errors.confirmPassword
+                      errors.confirmpassword
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Confirm your password"
+                    placeholder="Confirm your 6-digit password"
                   />
-                  {errors.confirmPassword && (
+                  {errors.confirmpassword && (
                     <p className="text-red-500 text-sm mt-1">
-                      {errors.confirmPassword}
+                      {errors.confirmpassword}
                     </p>
                   )}
                 </div>
-
                 <button
                   type="submit"
                   disabled={isLoading}
@@ -496,61 +592,6 @@ const AuthPage = () => {
           </div>
         </main>
       </div>
-
-      {/* Decorative Side Panel */}
-      {/* <div className="hidden lg:flex lg:w-1/2 bg-[#66676c] items-center justify-center p-12 mt-1">
-        <div className="text-center text-white">
-          <h2 className="text-4xl font-bold mb-6">Welcome to Our Platform</h2>
-          <p className="text-xl mb-8">Join our community and unlock amazing opportunities!</p>
-          <div className="bg-white/10 p-8 rounded-lg">
-            <h3 className="text-2xl font-semibold mb-4">Why Join?</h3>
-            <ul className="space-y-3 text-left">
-              <li className="flex items-center">
-                <svg
-                  className="w-6 h-6 mr-3 text-green-400"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Secure and Reliable
-              </li>
-              <li className="flex items-center">
-                <svg
-                  className="w-6 h-6 mr-3 text-green-400"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Easy to Use
-              </li>
-              <li className="flex items-center">
-                <svg
-                  className="w-6 h-6 mr-3 text-green-400"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Great Support
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div> */}
     </div>
   );
 };

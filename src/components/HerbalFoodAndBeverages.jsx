@@ -10,72 +10,72 @@ import { useNavigate } from "react-router-dom";
 const products = [
   {
     id: 1,
-    name: "Nativo Fungicide",
-    price: 101,
-    off: 39,
+    name: "Garlic & Ajwain 30 cap.",
+    price: 624,
+    off: 36,
     p: " ",
-    afterdiscount: 110,
-    beforediscount: 180,
-    save: 70,
+    afterdiscount: 624,
+    beforediscount: 660,
+    save: 36,
     size: "10g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/bayer-nativo-fungicide-file-9643.webp?v=1737473429&width=384",
+      "https://www.shaakhiherbals.in/upload/Garlic%20&%20Ajwain%20%2030%20cap.IMG-20240330-WA0024.jpg",
   },
   {
     id: 2,
-    name: "Nativo Fungicide",
-    price: 101,
+    name: "Heart Care 30 Cap",
+    price: 624,
     off: 39,
     p: " ",
-    afterdiscount: 110,
-    beforediscount: 180,
+    afterdiscount: 624,
+    beforediscount: 624,
     save: 70,
     size: "10g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/katyayani-activated-humic-acid-fulvic-acid-plants-fertilizer-bio-enhancer-with-silicon-wetting-agent-100-organic-for-home-garden-agriculture-file-7836.png?v=1737438929&width=384",
+      "https://www.shaakhiherbals.in/upload/Heart%20Care%2030%20CapIMG-20240330-WA0022.jpg",
   },
   {
     id: 3,
-    name: "Nativo Fungicide",
-    price: 111,
-    off: 39,
+    name: "Kidney care Cap 30",
+    price: 624,
+    off: 36,
     p: " ",
-    afterdiscount: 120,
-    beforediscount: 170,
+    afterdiscount: 624,
+    beforediscount: 660,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/ipm-trap-file-6612.jpg?v=1737434798&width=384",
+      "https://www.shaakhiherbals.in/upload/Kidney%20care%20Cap%2030IMG-20240330-WA0029.jpg",
   },
   {
     id: 4,
-    name: "Nativo Fungicide",
+    name: "ORTHO CARE 60 cap.",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 1200,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/mango-fruit-picker-fm01-file-3823.png?v=1737470517&width=384",
+      "https://www.shaakhiherbals.in/upload/Glucosamine%2030%20Cap.IMG-20240330-WA0030.jpg",
   },
   {
     id: 5,
-    name: "Nativo Fungicide",
+    name: "Panch Tulsi 20 ML",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 312,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/HybridBrinjalSeeds_1_AadyaVarma.jpg?v=1740034079&width=384",
+      "https://www.shaakhiherbals.in/upload/Panch%20Tulsi%2020%20MLIMG-20240330-WA0032.jpg",
   },
   {
     id: 6,
-    name: "Nativo Fungicide",
+    name: "Liver Care 30 Cap.",
     price: 111,
     off: 39,
     p: " ",
@@ -88,59 +88,59 @@ const products = [
   },
   {
     id: 7,
-    name: "Nativo Fungicide",
+    name: "Liver Care 30 Cap.",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 624,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/seacal-file-6296.jpg?v=1737432972&width=384",
+      "https://www.shaakhiherbals.in/upload/Liver%20Care%2030%20Cap.IMG-20240330-WA0027.jpg",
   },
   {
     id: 8,
-    name: "Nativo Fungicide",
+    name: "Thyroid Care 30 Cap.",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 624,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/amino-emerald-file-6282.jpg?v=1737432940&width=384",
+      "https://www.shaakhiherbals.in/upload/Thyroid%20Care%2030%20Cap.IMG-20240330-WA0023.jpg",
   },
   {
     id: 9,
-    name: "Nativo Fungicide",
+    name: "Calcium Tab. 30",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 624,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/uthkrishta-file-6283.jpg?v=1737432943&width=384",
+      "https://www.shaakhiherbals.in/upload/Calcium%20Tab.%2030%20IMG-20240330-WA0026.jpg",
   },
   {
     id: 10,
-    name: "hello",
+    name: "Sea Backtron Juice 500 ML",
     price: 111,
     off: 39,
     p: " ",
-    afterdiscount: 120,
+    afterdiscount: 1245,
     beforediscount: 170,
     save: 80,
     size: "100g",
     image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/antracol-file-659.jpg?v=1737430916&width=384",
+      "https://www.shaakhiherbals.in/upload/Sea%20Backtron%20Juice%20500%20MLIMG-20240330-WA0031.jpg",
   },
 ];
 
-const Bumperdeals = ({ addToCart, handleLike, likedItems, searchTerm }) => {
+const  HerbalFoodAndBeverages = ({ addToCart, handleLike, likedItems, searchTerm }) => {
   const navigate = useNavigate();
   const isAuthenticated = localStorage.getItem("userToken"); // Example: Check user login
 
@@ -162,7 +162,7 @@ const Bumperdeals = ({ addToCart, handleLike, likedItems, searchTerm }) => {
     <div>
       <div className="pb-8   w-full bg-[#eaf5f1]">
       <div class="bg-gradient-to-tr from-[#298e4d] to-[rgb(250,149,39)] h-[120px] md:h-[160px] w-full flex items-center justify-center px-4">
-            <h1 class="text-2xl md:text-4xl font-bold text-white text-center capitalize">Bumper Deals</h1>
+            <h1 class="text-2xl md:text-4xl font-bold text-white text-center capitalize">Herbal Food And Beverages</h1>
             </div>
         <div className="max-w-6xl mx-auto">
           
@@ -323,4 +323,4 @@ const Bumperdeals = ({ addToCart, handleLike, likedItems, searchTerm }) => {
   );
 };
 
-export default Bumperdeals;
+export default HerbalFoodAndBeverages;

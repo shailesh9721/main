@@ -22,7 +22,7 @@ import Navbar from "./Navbar"; // Import the Navbar component
   return (
     <>
       {/* ✅ Header */}
-      <header className="  w-full h-18 bg-white shadow-md px-4 border-b-gray-500 z-50  ">
+      <header className=" mb-10 w-full h-18 bg-white shadow-md px-4 border-b-gray-500 z-50 justify-between ">
         <div className="container mx-auto flex items-center justify-between h-full">
           {/* 🔰 Logo */}
           <div className="flex items-center h-full">
@@ -30,14 +30,14 @@ import Navbar from "./Navbar"; // Import the Navbar component
               <img
                 src={herbal}
                 alt=""
-                className="h-12 md:h-14 lg:h-16  left-0 "
+                className="h-12 md:h-14 lg:h-27  left-0 absolute z-500  top-7.5 "
               />
             </Link>
           </div>
 
           {/* 🔎 Search Bar */}
-          <div className="flex-1 mx-4 md:mx-8 max-w-[500px]">
-            <div className="relative">
+          <div className="flex-1 mx-10 md:mx-8 max-w-[440px] ">
+            <div className="relative ">
               <input
                 type="text"
                 placeholder="Search for products"

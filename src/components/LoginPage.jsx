@@ -1,12 +1,28 @@
 import React, { useState } from "react";
 
 const LoginPage = () => {
+  const[users, SetUsers] = useState([]);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
     captcha: "",
     rememberMe: false,
   });
+  const [message, setMessage] = useState('');
+
+    //useEfect Hook(when the components load) for data Fetch
+  useEffect(() => { fetchUsers(); }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch('http://localhost:5000/api/users');
+      if (!response.ok) throw new Error('Failed to fetch users');
+      const data = await response.json();
+      setUsers(data);
+    } catch (error) {
+      setMessage('❌ Failed to load users');
+    }
+  };
 
   const [captcha, setCaptcha] = useState(generateCaptcha());
 

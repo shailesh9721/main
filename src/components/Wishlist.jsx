@@ -27,7 +27,7 @@ const Wishlist = ({ addToCart, likedItems, setLikedItems }) => {
               <th className="px-4 py-2"></th>
               <th className="px-4 py-2 text-left">Product Name</th>
               <th className="px-4 py-2 text-left">Unit Price</th>
-              <th className="px-4 py-2 text-left">Quantity</th>
+              {/* <th className="px-4 py-2 text-left">Quantity</th> */}
               <th className="px-4 py-2 text-left"></th>
             </tr>
           </thead>
@@ -48,15 +48,16 @@ const Wishlist = ({ addToCart, likedItems, setLikedItems }) => {
                     </button>
                   </td>
                   <td className="px-4 py-2 flex items-center">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="mr-2 w-30 h-30 object-cover"
-                    />
-                    <span>{item.name}</span>
-                  </td>
+  <img
+    src={item.image}
+    alt={item.name}
+    className="mr-2 w-16 h-16 object-contain" // height chhoti aur image cut nahi hogi
+  />
+  <span>{item.name}</span>
+</td>
+
                   <td className="px-4 py-2">₹{item.price}</td>
-                  <td className="px-4 py-2">
+                  {/* <td className="px-4 py-2">
                     <input
                       type="number"
                       value={item.quantity}
@@ -72,7 +73,7 @@ const Wishlist = ({ addToCart, likedItems, setLikedItems }) => {
                         )
                       }
                     />
-                  </td>
+                  </td> */}
                   <td className="px-4 py-2">
                     <button
                       className="bg-green-500 text-white rounded-full px-4 py-2"

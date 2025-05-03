@@ -4,13 +4,13 @@ const OrderTrackingPage = () => {
     // Mock Data (Replace with actual data from your API)
     const orderData = {
         orderPlaced: "14 Jan.",
-        total: "85.99 €",
-        shipTo: "Emily Morgan",
+        total: "185.99 ₹",
+        shipTo: "Krishna",
         orderNumber: "#1008",
         orderStatus: "Shipped",
         estimatedDeliveryDate: "17 Jan. - 19 Jan.",
         shippingInformation: {
-            address: "Ann Arbor, MI\n507 Dexter Rd\nEmily Morgan\nNew Castle County",
+            address: "Noida sector 2 ",
             courier: "USPS",
             trackingLink: "https://example.com/tracking" // Replace with a real tracking link
         },
