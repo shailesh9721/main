@@ -126,7 +126,7 @@ import Navbar from "./Navbar"; // Import the Navbar component
         </Link>
 
         <Link
-          to="/TrackOrder"
+          to="/OrderTrackingPage"
           className="flex flex-col items-center text-gray-700 hover:text-green-500"
         >
           <CiDeliveryTruck className="text-2xl" />
