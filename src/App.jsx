@@ -110,14 +110,14 @@ const App = () => {
                 <AutoScrollSlider />
               </div>
               <C />
-              <P
+              <FoodAndNutrition
                 addToCart={addToCart}
                 handleLike={handleLike}
                 likedItems={likedItems}
                 searchTerm={searchTerm}
                 isLoggedIn={isLoggedIn}
               />
-              <VideoGrid />
+              {/* <VideoGrid /> */}
               <TestimonialSlider />
               <BlogPage />
               <ContactForm />
@@ -267,7 +267,7 @@ const App = () => {
           element={<CheckoutPage cart={cart} setCart={setCart} />}
         />
         <Route
-          path="/ProductPage"
+          path="/FoodAndNutrition"
           element={<ProductPage addToCart={addToCart} setCart={setCart} />}
         />
       </Routes>

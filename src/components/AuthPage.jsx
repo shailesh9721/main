@@ -5,6 +5,8 @@ const AuthPage = () => {
   const [users, setUsers] = useState([]);
   const [activeTab, setActiveTab] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
@@ -30,9 +32,9 @@ const AuthPage = () => {
 
 
   // ✅ यूजर्स को फेच करें
-  const fetchUsers = async () => {
+ const fetchUsers = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/users");
+      const response = await fetch("http://localhost:4000/api/registration/register"); // Correct API endpoint
       if (!response.ok) throw new Error("Failed to fetch users");
       const data = await response.json();
       setUsers(data);
@@ -48,8 +50,8 @@ const AuthPage = () => {
     else if (!/\S+@\S+\.\S+/.test(loginData.email))
       newErrors.email = "Email is invalid";
     if (!loginData.password.trim()) newErrors.password = "Password is required";
-    else if (!/^\d{6}$/.test(loginData.password))
-      newErrors.password = "Password must be exactly 6 digits";
+    else if (!/^\d{8}$/.test(loginData.password))
+      newErrors.password = "Password must be exactly 8 digits";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -69,8 +71,8 @@ const AuthPage = () => {
     else if (!/^\d{10}$/.test(signupData.phone))
       newErrors.phone = "Phone number must be exactly 10 digits";
     if (!signupData.password.trim()) newErrors.password = "Password is required";
-    else if (!/^\d{6}$/.test(signupData.password))
-      newErrors.password = "Password must be exactly 6 digits";
+    else if (!/^\d{8}$/.test(signupData.password))
+      newErrors.password = "Password must be exactly 8 digits";
     if (!signupData.confirmpassword.trim())
       newErrors.confirmpassword = "Please confirm your password";
     else if (signupData.password !== signupData.confirmpassword)
@@ -97,7 +99,7 @@ const AuthPage = () => {
     if (validateLogin()) {
       setIsLoading(true);
       try {
-        const response = await fetch("http://localhost:5000/api/login", {
+        const response = await fetch("http://localhost:4000/api/login/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(loginData),
@@ -111,7 +113,8 @@ const AuthPage = () => {
         setMessage(data.message); // "✅ Login successful!"
         setLoginData({ email: "", password: "" });
         setErrors({});
-        // यहाँ आप चाहें तो यूजर को किसी दूसरी स्क्रीन पर रीडायरेक्ट कर सकते हैं
+        navigate("/");
+        fetchUsers();
       } catch (error) {
         setErrors({ general: error.message });
       } finally {
@@ -119,91 +122,87 @@ const AuthPage = () => {
       }
     }
   };
+const handleSubmit = (e) => {
+    e.preventDefault();
+    localStorage.setItem("user", JSON.stringify(signupData));
+    setIsLoggedIn(true); // Update parent App.jsx state
+    alert("Registration Successful!");
+    setSignupData({ name: "", email: "", password: "" }); // Reset form
+    navigate("/");
+  };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    localStorage.setItem("user", JSON.stringify(formData));
-    setIsLoggedIn(true); // Update parent App.jsx state
-    alert("Registration Successful!");
-    setFormData({ name: "", email: "", password: "" }); // Reset form
-    navigate("/");
-  };
+const handleSignupSubmit = async (e) => {
+  e.preventDefault();
+  if (validateSignup()) {
+    setIsLoading(true);
+    try {
+      const response = await fetch("http://localhost:4000/api/registration/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...signupData,
+          confirmPassword: signupData.confirmpassword,
+          pancard: signupData.pancardNumber,
+        })
+      });
+      const data = await response.json();
+      setMessage(data.message || data.error);
 
-  // ✅ साइनअप सबमिट हैंडलर
-  const handleSignupSubmit = async (e) => {
-    e.preventDefault();
-    localStorage.setItem("user", JSON.stringify(formData));
-    setIsLoggedIn(true); // Update parent App.jsx state
-    alert("Registration Successful!");
-    setFormData({
-      name: "",
-      email: "",
-      age: "",
-      phone: "",
-      password: "",
-      confirmpassword: "",
-      pancardNumber: "",
-      sponsorId: "",
-      position: "",
-    }); // Reset form
-    navigate("/");
-    if (validateSignup()) {
-      setIsLoading(true);
-      try {
-        const response = await fetch("http://localhost:5000/api/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(signupData),
+      if (response.ok) {
+        localStorage.setItem("user", JSON.stringify(signupData));
+        setIsLoggedIn(true);
+        alert("Registration Successful!");
+        setSignupData({
+          name: "",
+          email: "",
+          age: "",
+          phone: "",
+          password: "",
+          confirmpassword: "",
+          pancardNumber: "",
+          sponsorId: "",
+          position: "",
         });
-        const data = await response.json();
-        setMessage(data.message || data.error);
-        if (response.ok) {
-          setSignupData({
-            name: "",
-            email: "",
-            age: "",
-            phone: "",
-            password: "",
-            confirmpassword: "",
-            pancardNumber: "",
-            sponsorId: "",
-            position: "",
-          });
-          fetchUsers();
-        }
-      } catch (error) {
-        setErrors({ general: "Signup failed. Please try again." });
-      } finally {
-        setIsLoading(false);
+        navigate("/");
+        fetchUsers();
       }
+    } catch (error) {
+      setErrors({ general: "Signup failed. Please try again." });
+    } finally {
+      setIsLoading(false);
     }
-  };
+  }
+};
 
-  // ✅ लॉगिन इनपुट चेंज हैंडलर
-  const handleLoginChange = (e) => {
-    const { name, value } = e.target;
-    setLoginData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
 
-  const handleSignupChange = (e) => {
-    const { name, value, type } = e.target;
-  
-    // Updated with signupData spread (not preferred but works)
-    setSignupData({
-      ...signupData,
-      [name]: value,
-    });
-  
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
+
+  // ✅ लॉगिन इनपुट चेंज हैंडलर
+  const handleLoginChange = (e) => {
+    const { name, value } = e.target;
+    setLoginData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+  };
+
+
+  const handleSignupChange = (e) => {
+    const { name, value, type } = e.target;
+  
+    // Updated with signupData spread (not preferred but works)
+    setSignupData({
+      ...signupData,
+      [name]: value,
+    });
+  
+    if (errors[name]) {
+      setErrors((prev) => ({
+        ...prev,
+        [name]: "",
+      }));
+    }
+  }; 
+
   
 
   
@@ -298,7 +297,7 @@ const AuthPage = () => {
                         ? "border-red-500 focus:ring-red-500"
                         : "border-gray-300 focus:ring-blue-500"
                     }`}
-                    placeholder="Enter your 6-digit password"
+                    placeholder="Enter your 8-digit password"
                   />
                   {errors.password && (
                     <p className="text-red-500 text-sm mt-1">

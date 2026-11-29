@@ -61,7 +61,7 @@ const Navbar = ({ isMenuOpen, toggleMenu }) => {
       <ul className="flex flex-col md:flex-row items-center justify-center py-4 md:py-2 text-gray-500 space-y-4 md:space-y-0 md:space-x-6">
         {[
           { name: "Home", path: "/" },
-          { name: "Product Page", path: "/P" },
+          { name: "Product Page", path: "/FoodAndNutrition" },
           {
             name: (
               <div

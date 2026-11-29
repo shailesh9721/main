@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect,useState } from "react";
 import { CiHeart } from "react-icons/ci";
 import { HiPercentBadge } from "react-icons/hi2";
 import { Link } from "react-router-dom";
@@ -6,141 +6,157 @@ import { FaPlus } from "react-icons/fa";
 import { TiMinus } from "react-icons/ti";
 import { RiDeleteBinLine } from "react-icons/ri";
 
-const products = [
-  {
-    id: 1,
-    name: "Garlic & Ajwain 30 cap.",
-    price: 624,
-    off: 36,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 660,
-    save: 36,
-    size: "10g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Garlic%20&%20Ajwain%20%2030%20cap.IMG-20240330-WA0024.jpg",
-  },
-  {
-    id: 2,
-    name: "Heart Care 30 Cap",
-    price: 624,
-    off: 39,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 624,
-    save: 70,
-    size: "10g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Heart%20Care%2030%20CapIMG-20240330-WA0022.jpg",
-  },
-  {
-    id: 3,
-    name: "Kidney care Cap 30",
-    price: 624,
-    off: 36,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 660,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Kidney%20care%20Cap%2030IMG-20240330-WA0029.jpg",
-  },
-  {
-    id: 4,
-    name: "ORTHO CARE 60 cap.",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 1200,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Glucosamine%2030%20Cap.IMG-20240330-WA0030.jpg",
-  },
-  {
-    id: 5,
-    name: "Panch Tulsi 20 ML",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 312,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Panch%20Tulsi%2020%20MLIMG-20240330-WA0032.jpg",
-  },
-  {
-    id: 6,
-    name: "Liver Care 30 Cap.",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 120,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://cdn.shopify.com/s/files/1/0722/2059/files/jump-wg-file-708.jpg?v=1737430980&width=384",
-  },
-  {
-    id: 7,
-    name: "Liver Care 30 Cap.",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Liver%20Care%2030%20Cap.IMG-20240330-WA0027.jpg",
-  },
-  {
-    id: 8,
-    name: "Thyroid Care 30 Cap.",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Thyroid%20Care%2030%20Cap.IMG-20240330-WA0023.jpg",
-  },
-  {
-    id: 9,
-    name: "Calcium Tab. 30",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 624,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Calcium%20Tab.%2030%20IMG-20240330-WA0026.jpg",
-  },
-  {
-    id: 10,
-    name: "Sea Backtron Juice 500 ML",
-    price: 111,
-    off: 39,
-    p: " ",
-    afterdiscount: 1245,
-    beforediscount: 170,
-    save: 80,
-    size: "100g",
-    image:
-      "https://www.shaakhiherbals.in/upload/Sea%20Backtron%20Juice%20500%20MLIMG-20240330-WA0031.jpg",
-  },
-];
+// const products = [
+//   {
+//     id: 1,
+//     name: "Garlic & Ajwain 30 cap.",
+//     price: 624,
+//     off: 36,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 660,
+//     save: 36,
+//     size: "10g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Garlic%20&%20Ajwain%20%2030%20cap.IMG-20240330-WA0024.jpg",
+//   },
+//   {
+//     id: 2,
+//     name: "Heart Care 30 Cap",
+//     price: 624,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 624,
+//     save: 70,
+//     size: "10g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Heart%20Care%2030%20CapIMG-20240330-WA0022.jpg",
+//   },
+//   {
+//     id: 3,
+//     name: "Kidney care Cap 30",
+//     price: 624,
+//     off: 36,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 660,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Kidney%20care%20Cap%2030IMG-20240330-WA0029.jpg",
+//   },
+//   {
+//     id: 4,
+//     name: "ORTHO CARE 60 cap.",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 1200,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Glucosamine%2030%20Cap.IMG-20240330-WA0030.jpg",
+//   },
+//   {
+//     id: 5,
+//     name: "Panch Tulsi 20 ML",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 312,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Panch%20Tulsi%2020%20MLIMG-20240330-WA0032.jpg",
+//   },
+//   {
+//     id: 6,
+//     name: "Liver Care 30 Cap.",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 120,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://cdn.shopify.com/s/files/1/0722/2059/files/jump-wg-file-708.jpg?v=1737430980&width=384",
+//   },
+//   {
+//     id: 7,
+//     name: "Liver Care 30 Cap.",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Liver%20Care%2030%20Cap.IMG-20240330-WA0027.jpg",
+//   },
+//   {
+//     id: 8,
+//     name: "Thyroid Care 30 Cap.",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Thyroid%20Care%2030%20Cap.IMG-20240330-WA0023.jpg",
+//   },
+//   {
+//     id: 9,
+//     name: "Calcium Tab. 30",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 624,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Calcium%20Tab.%2030%20IMG-20240330-WA0026.jpg",
+//   },
+//   {
+//     id: 10,
+//     name: "Sea Backtron Juice 500 ML",
+//     price: 111,
+//     off: 39,
+//     p: " ",
+//     afterdiscount: 1245,
+//     beforediscount: 170,
+//     save: 80,
+//     size: "100g",
+//     image:
+//       "https://www.shaakhiherbals.in/upload/Sea%20Backtron%20Juice%20500%20MLIMG-20240330-WA0031.jpg",
+//   },
+// ];
+
+
+
+
 
 const P = ({ addToCart, handleLike, likedItems, searchTerm, isLoggedIn }) => {
+
+   const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data))
+      .catch((err) => console.error("Error fetching products", err));
+  }, []);
+
+
   const [cartItems, setCartItems] = useState({}); // Object to store count for each product
+  
 
   // Filtered data based on search term
   const filteredProducts = products.filter((item) =>
@@ -157,6 +173,7 @@ const P = ({ addToCart, handleLike, likedItems, searchTerm, isLoggedIn }) => {
 
   return (
     <div>
+      <h1>hello this is a p page</h1>
       <div className="py-8 px-4 w-full bg-[#eaf5f1]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-row items-center justify-between mb-5">
